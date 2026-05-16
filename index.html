@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banff Family Trip Itinerary</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17201b;
+      --muted: #5e6b63;
+      --line: #dfe7df;
+      --panel: #ffffff;
+      --paper: #f6f4ed;
+      --forest: #264734;
+      --lake: #266f7d;
+      --sun: #c8752a;
+      --snow: #f7fbfc;
+      --shadow: 0 18px 45px rgba(32, 49, 38, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.45;
+    }
+
+    a { color: inherit; }
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(10, 18, 14, 0.08) 0%, rgba(10, 18, 14, 0.32) 48%, rgba(10, 18, 14, 0.74) 100%),
+        url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=82") center / cover;
+      color: white;
+    }
+    .hero-inner {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 80px 0 64px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 760;
+      color: #dceee7;
+    }
+    h1 {
+      margin: 0;
+      max-width: 820px;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+    .hero-copy {
+      margin: 22px 0 0;
+      max-width: 760px;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: #edf5ef;
+    }
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.33);
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      font-weight: 700;
+      color: white;
+      backdrop-filter: blur(12px);
+    }
+
+    main { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    section { padding: 42px 0; }
+    .section-title {
+      margin: 0 0 18px;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.04;
+    }
+    .subtle { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .card {
+      grid-column: span 4;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card.wide { grid-column: span 8; }
+    .card.full { grid-column: 1 / -1; }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .address {
+      font-size: 1.05rem;
+      font-weight: 750;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid #bfd1c6;
+      background: #fff;
+      font-weight: 760;
+      text-decoration: none;
+    }
+    .btn.primary {
+      background: var(--forest);
+      color: white;
+      border-color: var(--forest);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+    .day {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(32, 49, 38, 0.08);
+    }
+    .date {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 108px;
+      border-radius: 7px;
+      background: #e8f0e9;
+      color: var(--forest);
+      font-weight: 820;
+    }
+    .date span:first-child { font-size: 0.82rem; text-transform: uppercase; }
+    .date span:nth-child(2) { font-size: 2.4rem; line-height: 1; }
+    .date span:last-child { font-size: 0.82rem; }
+    .day h3 {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+    }
+    .route {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #edf4f1;
+      color: #244335;
+      font-size: 0.9rem;
+      font-weight: 720;
+    }
+    .tag.warn { background: #fff0dd; color: #71400e; }
+    .plan {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .plan li { margin: 6px 0; }
+
+    .callout {
+      border-left: 4px solid var(--sun);
+      padding: 14px 16px;
+      background: #fff8ed;
+      border-radius: 0 7px 7px 0;
+      color: #513518;
+    }
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .source-list a {
+      display: block;
+      min-height: 48px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 720;
+    }
+    footer {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero { min-height: 76vh; }
+      .card, .card.wide { grid-column: 1 / -1; }
+      .day { grid-template-columns: 1fr; }
+      .date {
+        min-height: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 12px;
+      }
+      .date span:nth-child(2) { font-size: 1.5rem; }
+      .source-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Richmond family road trip</p>
+      <h1>Banff + Golden</h1>
+      <p class="hero-copy">Salt Lake City to the Canadian Rockies, with a Golden basecamp, Yoho close by, and realistic Banff driving days.</p>
+      <div class="hero-facts">
+        <span class="pill">Aug 7-15, 2026</span>
+        <span class="pill">Airbnb Aug 8-14</span>
+        <span class="pill">Basecamp: Golden, BC</span>
+        <span class="pill">Scenic + moderate pace</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title">Trip Core</h2>
+      <div class="grid">
+        <article class="card wide">
+          <h3>Airbnb Base</h3>
+          <p class="address">716 Almberg Road, Golden, BC V0A 1H2, Canada</p>
+          <p>Reservation card shows Golden, hosted by David, August 8-14. Check in after 4:00 PM on Saturday, August 8. Check out before 10:00 AM on Friday, August 14.</p>
+          <div class="button-row">
+            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&origin=Salt+Lake+City,+UT&destination=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&travelmode=driving">SLC to Airbnb</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada">Open Airbnb Map</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Calendar Window</h3>
+          <p>“Banff Family Trip” on the R&amp;J Richmond fam calendar: Friday, August 7 at noon through Saturday, August 15 at 3:00 PM.</p>
+        </article>
+        <article class="card">
+          <h3>Main Route</h3>
+          <p>SLC → Great Falls → Sweetgrass/Coutts border → Calgary corridor → Golden. Return through the same crossing with a Butte overnight for an easier final day.</p>
+        </article>
+        <article class="card">
+          <h3>Park Fees</h3>
+          <p>Trip falls inside the 2026 Canada Strong Pass window, when Parks Canada admission is listed as free from June 19 through September 7.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Day-by-Day Itinerary</h2>
+      <div class="timeline">
+        <article class="day">
+          <div class="date"><span>Fri</span><span>7</span><span>Aug</span></div>
+          <div>
+            <h3>Salt Lake City to Great Falls, Montana</h3>
+            <div class="route">
+              <span class="tag">~560 mi</span>
+              <span class="tag">8-9 hr drive</span>
+              <span class="tag">Overnight: Great Falls</span>
+            </div>
+            <ul class="plan">
+              <li>Leave SLC around noon if matching the calendar start; earlier is better if possible.</li>
+              <li>Simple I-15 push day: Idaho Falls for fuel/food, Dillon or Helena as a second break.</li>
+              <li>Sleep in Great Falls to keep the Canada entry day manageable.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Salt+Lake+City,+UT&destination=Great+Falls,+MT&travelmode=driving">Map Day 1</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Sat</span><span>8</span><span>Aug</span></div>
+          <div>
+            <h3>Great Falls to Golden, BC</h3>
+            <div class="route">
+              <span class="tag">~485 mi</span>
+              <span class="tag">8.5-10 hr with border</span>
+              <span class="tag warn">Check in after 4 PM</span>
+            </div>
+            <ul class="plan">
+              <li>Depart Great Falls by 7:00 AM to leave room for border, Calgary-area food, and mountain traffic.</li>
+              <li>Cross at Sweetgrass/Coutts, the 24-hour I-15/AB-4 crossing.</li>
+              <li>Use Calgary or Canmore for a larger grocery stop, then continue through Lake Louise and Yoho to Golden.</li>
+              <li>Settle into the Airbnb; keep dinner easy in Golden.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Great+Falls,+MT&destination=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&travelmode=driving">Map Day 2</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Sun</span><span>9</span><span>Aug</span></div>
+          <div>
+            <h3>Yoho Warm-Up: Emerald Lake + Takakkaw Falls</h3>
+            <div class="route">
+              <span class="tag">Golden to Emerald Lake: ~55 min</span>
+              <span class="tag">Emerald Lake to Takakkaw: ~35-45 min</span>
+              <span class="tag">Moderate walking</span>
+            </div>
+            <ul class="plan">
+              <li>Start early for Emerald Lake parking; walk the lakeshore loop or paddle if weather is calm.</li>
+              <li>Lunch in Field or picnic by the river.</li>
+              <li>Afternoon at Takakkaw Falls and the Yoho Valley viewpoints.</li>
+              <li>Return to Golden for a lower-effort evening.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&destination=Emerald+Lake,+Yoho+National+Park,+BC&travelmode=driving">Map to Emerald Lake</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Mon</span><span>10</span><span>Aug</span></div>
+          <div>
+            <h3>Banff Town, Lake Minnewanka + Sulphur Mountain</h3>
+            <div class="route">
+              <span class="tag">Golden to Banff: ~1 hr 45 min</span>
+              <span class="tag">Scenic overlooks</span>
+              <span class="tag">Hot springs optional</span>
+            </div>
+            <ul class="plan">
+              <li>Drive early to Banff via Highway 1; use the train station lot if downtown is tight.</li>
+              <li>Morning: Lake Minnewanka loop, Two Jack Lake, Cascade Ponds.</li>
+              <li>Midday: Banff Ave lunch and short Bow River walk.</li>
+              <li>Afternoon: Banff Gondola or hike part of Sulphur Mountain if the group wants more movement.</li>
+              <li>Evening: Upper Hot Springs if open and not too crowded, then return to Golden.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&destination=Banff,+AB,+Canada&travelmode=driving">Map to Banff</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Tue</span><span>11</span><span>Aug</span></div>
+          <div>
+            <h3>Lake Louise + Moraine Lake Shuttle Day</h3>
+            <div class="route">
+              <span class="tag">Golden to Park &amp; Ride: ~1 hr</span>
+              <span class="tag warn">Reserve Parks Canada shuttle</span>
+              <span class="tag">Best classic lake day</span>
+            </div>
+            <ul class="plan">
+              <li>Reserve Parks Canada shuttle from Lake Louise Park and Ride; personal vehicles are not allowed on Moraine Lake Road.</li>
+              <li>Start with Moraine Lake if morning light matters; keep expectations flexible based on reserved shuttle time.</li>
+              <li>Lake Louise: lakeshore, Fairview Lookout, or Lake Agnes Tea House if the group wants a moderate hike.</li>
+              <li>Use the lake connector between Lake Louise and Moraine Lake if available with the chosen ticket.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&destination=Lake+Louise+Park+and+Ride,+1+Whitehorn+Road,+Lake+Louise,+AB&travelmode=driving">Map to Park &amp; Ride</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Wed</span><span>12</span><span>Aug</span></div>
+          <div>
+            <h3>Icefields Parkway Scenic Drive</h3>
+            <div class="route">
+              <span class="tag">Golden to Peyto Lake: ~1 hr 45 min</span>
+              <span class="tag">Big-view day</span>
+              <span class="tag warn">Check 511 before leaving</span>
+            </div>
+            <ul class="plan">
+              <li>Head to Bow Lake, Peyto Lake, and Waterfowl Lakes; stop only as energy allows.</li>
+              <li>Optional stretch target: Mistaya Canyon if the day is running smoothly.</li>
+              <li>Pack lunch and layers; services are thinner north of Lake Louise.</li>
+              <li>Turn around before fatigue hits. This is about scenery, not mileage.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&destination=Peyto+Lake,+Banff+National+Park,+AB&travelmode=driving">Map to Peyto Lake</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Thu</span><span>13</span><span>Aug</span></div>
+          <div>
+            <h3>Golden Recovery Day or Kicking Horse</h3>
+            <div class="route">
+              <span class="tag">Low-drive day</span>
+              <span class="tag">Kicking Horse nearby</span>
+              <span class="tag">Flexible weather buffer</span>
+            </div>
+            <ul class="plan">
+              <li>Use this as the buffer day if smoke, storms, shuttle timing, or road delays disrupted earlier plans.</li>
+              <li>If conditions are good, stay local: Kicking Horse Mountain Resort, Golden Skybridge, or an easy Columbia River walk.</li>
+              <li>Pack for checkout and stage the car for an efficient Friday morning departure.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&destination=Kicking+Horse+Mountain+Resort,+Golden,+BC&travelmode=driving">Map to Kicking Horse</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Fri</span><span>14</span><span>Aug</span></div>
+          <div>
+            <h3>Checkout + Golden to Butte, Montana</h3>
+            <div class="route">
+              <span class="tag warn">Checkout before 10 AM</span>
+              <span class="tag">~500 mi</span>
+              <span class="tag">8.5-10 hr with border</span>
+            </div>
+            <ul class="plan">
+              <li>Leave the Airbnb by 9:30 AM at the latest.</li>
+              <li>Route back through Lake Louise, Calgary corridor, and Sweetgrass/Coutts.</li>
+              <li>Overnight in Butte to make the final SLC day shorter and protect the Saturday 3 PM calendar end.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=716+Almberg+Road,+Golden,+BC+V0A+1H2,+Canada&destination=Butte,+MT&travelmode=driving">Map Day 8</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="day">
+          <div class="date"><span>Sat</span><span>15</span><span>Aug</span></div>
+          <div>
+            <h3>Butte to Salt Lake City</h3>
+            <div class="route">
+              <span class="tag">~420 mi</span>
+              <span class="tag">6.5-7.5 hr drive</span>
+              <span class="tag">Arrive by mid-afternoon target</span>
+            </div>
+            <ul class="plan">
+              <li>Depart around 7:00 AM to arrive near the 3:00 PM calendar end, with a lunch/fuel stop.</li>
+              <li>Keep stops short: Dillon, Idaho Falls, or Pocatello depending on timing.</li>
+            </ul>
+            <div class="button-row">
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Butte,+MT&destination=Salt+Lake+City,+UT&travelmode=driving">Map Day 9</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Important Logistics</h2>
+      <div class="grid">
+        <article class="card full">
+          <div class="callout">
+            <strong>Reserve the Lake Louise/Moraine shuttle early.</strong> Parks Canada lists Lake Louise shuttle service May 15-Oct 12, 2026 and Moraine Lake shuttle service June 1-Oct 12, 2026. Moraine Lake Road is closed to personal vehicles year-round, so this is the one booking that can make or break the classic lake day.
+          </div>
+        </article>
+        <article class="card">
+          <h3>Road Checks</h3>
+          <p>Use DriveBC for Golden/Yoho segments and 511 Alberta for Banff, Lake Louise, and Icefields Parkway. Check the morning of each mountain drive.</p>
+        </article>
+        <article class="card">
+          <h3>Border</h3>
+          <p>Sweetgrass/Coutts is the direct I-15 crossing and CBP lists Sweetgrass as open 24 hours daily. Still check wait times before leaving Great Falls and before the return crossing.</p>
+        </article>
+        <article class="card">
+          <h3>Parking</h3>
+          <p>Lake Louise lakeshore parking fills very early in summer. Use the Park and Ride for shuttle days and the Banff train station lot for town days when available.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Live Planning Sources</h2>
+      <ul class="source-list">
+        <li><a href="https://parks.canada.ca/pn-np/ab/banff/visit/les10-top10/~/link.aspx?_id=024C458B6B0A4916AC7C55F89C9ED6C3&_z=z">Parks Canada: Lake Louise Parking</a></li>
+        <li><a href="https://parks.canada.ca/pn-np/ab/banff/activ/~/~/~/link.aspx?_id=8E827CA789664D99BB5DA22EBF279BE3&_z=z">Parks Canada: Lake Louise + Moraine Shuttles</a></li>
+        <li><a href="https://parks.canada.ca/voyage-travel/admission">Parks Canada: Passes, Permits + 2026 Canada Strong Pass</a></li>
+        <li><a href="https://www.parks.canada.ca/home/pn-np/ab/banff/visit/fermetures-closures">Parks Canada: Banff Closures + Restrictions</a></li>
+        <li><a href="https://www.alberta.ca/511-alberta-highway-information">511 Alberta Road Conditions</a></li>
+        <li><a href="https://www.drivebc.ca/">DriveBC Road Conditions</a></li>
+        <li><a href="https://www.cbp.gov/about/contact/ports/area-port-sweetgrass-montana-3310">CBP: Sweetgrass Port of Entry</a></li>
+        <li><a href="https://www.cbsa.gc.ca/travel-voyage/checklist-aidememoire-eng.html">CBSA Border Travel Checklist</a></li>
+        <li><a href="https://www.parks.canada.ca/pn-np/bc/yoho/visit">Parks Canada: Yoho Trip Planning</a></li>
+        <li><a href="https://kickinghorseresort.com/summer-hours/">Kicking Horse Summer Operations</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Built for local network sharing. Sensitive Airbnb details such as confirmation codes, payment data, and private host messages are intentionally excluded.
+  </footer>
+</body>
+</html>
